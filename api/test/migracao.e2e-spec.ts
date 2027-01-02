@@ -55,7 +55,7 @@ describe('Migrations (e2e)', () => {
 
   it('com e-mail repetido, avisa e não muda nada', async () => {
     await banco.query(
-      `INSERT INTO usuario (nome, email, senha) VALUES ('Outro', 'IGOR@gmail.com', 'abc')`,
+      `INSERT INTO usuario (nome, email, senha) VALUES ('Outro', 'IGOR@example.com', 'abc')`,
     );
     await expect(banco.runMigrations()).rejects.toThrow('repetido');
     const senhas = await banco.query<{ senha: string }[]>(
@@ -93,12 +93,12 @@ describe('Migrations (e2e)', () => {
     >('SELECT email, perfil, ativo, senha_hash FROM usuario ORDER BY id');
 
     expect(usuarios.map(({ email, perfil }) => [email, perfil])).toEqual([
-      ['igor@gmail.com', 'funcionario'],
-      ['joao@gmail.com', 'funcionario'],
-      ['maria@gmail.com', 'funcionario'],
-      ['melissa@gmail.com', 'funcionario'],
-      ['caio@gmail.com', 'funcionario'],
-      ['admin@gmail.com', 'administrador'],
+      ['igor@example.com', 'funcionario'],
+      ['joao@example.com', 'funcionario'],
+      ['maria@example.com', 'funcionario'],
+      ['melissa@example.com', 'funcionario'],
+      ['caio@example.com', 'funcionario'],
+      ['admin@example.com', 'administrador'],
     ]);
     for (const { ativo, senha_hash } of usuarios) {
       expect(ativo).toBe(true);
@@ -108,9 +108,9 @@ describe('Migrations (e2e)', () => {
 
   it('003: se o e-mail do administrador já existe, avisa e não muda nada', async () => {
     await banco.query(
-      `INSERT INTO usuario (nome, email, senha) VALUES ('Outro', ' Admin@gmail.com', 'abc')`,
+      `INSERT INTO usuario (nome, email, senha) VALUES ('Outro', ' Admin@example.com', 'abc')`,
     );
-    await expect(banco.runMigrations()).rejects.toThrow('admin@gmail.com');
+    await expect(banco.runMigrations()).rejects.toThrow('admin@example.com');
     const colunas = await banco.query<unknown[]>(
       `SELECT 1 FROM information_schema.columns WHERE table_name = 'usuario' AND column_name = 'perfil'`,
     );

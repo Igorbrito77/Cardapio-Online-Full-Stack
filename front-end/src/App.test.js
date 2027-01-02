@@ -61,15 +61,15 @@ test('CA01: entrar leva aos pedidos, com o nome no cabeçalho', async () => {
         'post sessao': () => (sessao = ok({ id: 1, nome: 'Igor' })),
     });
     abrir('/');
-    await preencherEEntrar('igor@gmail.com', '123');
+    await preencherEEntrar('igor@example.com', '123');
 
     expect(await screen.findByRole('button', { name: 'Igor' })).toBeInTheDocument();
     expect(window.location.pathname).toBe('/pedidos');
-    expect(chamadas).toContainEqual({ rota: 'post sessao', dados: { email: 'igor@gmail.com', senha: '123' } });
+    expect(chamadas).toContainEqual({ rota: 'post sessao', dados: { email: 'igor@example.com', senha: '123' } });
 });
 
 test.each([
-    ['sem a senha', 'igor@gmail.com', ''],
+    ['sem a senha', 'igor@example.com', ''],
     ['sem o e-mail', '', '123'],
 ])('CA02: a tela recusa o login %s', async (_caso, email, senha) => {
     const chamadas = simularApi({ 'get sessao': semSessao });
@@ -86,11 +86,11 @@ test('CA03: mostra na tela o motivo da recusa e deixa tentar de novo', async () 
         'post sessao': recusa(401, 'CREDENCIAIS_INVALIDAS', 'E-mail ou senha inválidos.'),
     });
     abrir('/');
-    await preencherEEntrar('igor@gmail.com', 'errada');
+    await preencherEEntrar('igor@example.com', 'errada');
 
     expect(await screen.findByRole('alert')).toHaveTextContent('E-mail ou senha inválidos.');
     expect(screen.getByRole('button', { name: 'Entrar' })).toBeEnabled();
-    expect(screen.getByLabelText('E-mail')).toHaveValue('igor@gmail.com');
+    expect(screen.getByLabelText('E-mail')).toHaveValue('igor@example.com');
     // 003 CA07: a opção já estava lá antes, então não indica se o e-mail existe.
     expect(screen.getByRole('button', { name: 'Não tenho cadastro' })).toBeInTheDocument();
 });
@@ -98,7 +98,7 @@ test('CA03: mostra na tela o motivo da recusa e deixa tentar de novo', async () 
 test('avisa quando o servidor não responde ao login', async () => {
     simularApi({ 'get sessao': semSessao, 'post sessao': semResposta });
     abrir('/');
-    await preencherEEntrar('igor@gmail.com', '123');
+    await preencherEEntrar('igor@example.com', '123');
     expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível falar com o servidor.');
 });
 
@@ -239,7 +239,7 @@ test('sem resposta ao verificar a sessão, oferece tentar de novo', async () => 
 
 test('apaga do navegador os dados que a versão anterior guardava', async () => {
     localStorage.setItem('usuario_id', '1');
-    localStorage.setItem('usuario_email', 'igor@gmail.com');
+    localStorage.setItem('usuario_email', 'igor@example.com');
     simularApi({ 'get sessao': semSessao });
     abrir('/');
     await screen.findByRole('button', { name: 'Entrar' });

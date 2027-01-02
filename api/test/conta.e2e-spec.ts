@@ -10,10 +10,10 @@ import {
   subirApi,
 } from './apoio';
 
-const ADMIN = 'admin@gmail.com';
+const ADMIN = 'admin@example.com';
 const ID_DO_ADMIN = 6;
 const [MARIA, CAIO] = [3, 5];
-const ana = { nome: 'Ana', email: 'ana@gmail.com', senha: 'arroz-doce' };
+const ana = { nome: 'Ana', email: 'ana@example.com', senha: 'arroz-doce' };
 
 describe('Contas (e2e)', () => {
   let app: Api;
@@ -48,7 +48,7 @@ describe('Contas (e2e)', () => {
     ['get', '/funcionario', undefined],
     ['get', `/funcionario/${MARIA}`, undefined],
     ['post', '/funcionario', ana],
-    ['put', `/funcionario/${MARIA}`, { nome: 'X', email: 'x@gmail.com' }],
+    ['put', `/funcionario/${MARIA}`, { nome: 'X', email: 'x@example.com' }],
     ['put', `/funcionario/${MARIA}/ativo`, { ativo: false }],
     ['put', `/funcionario/${MARIA}/ativo`, { ativo: true }],
     ['get', '/pedido/resumo-do-dia', undefined],
@@ -58,7 +58,7 @@ describe('Contas (e2e)', () => {
     '003 CA02 e CA03: %s %s é só do administrador',
     async (metodo, endereco, corpo) => {
       const antes = await contas();
-      const joao = await entrar(app, 'joao@gmail.com');
+      const joao = await entrar(app, 'joao@example.com');
       const semPerfil = await chamar(metodo, endereco, joao, corpo).expect(403);
       expect(semPerfil.body).toEqual({
         statusCode: 403,
@@ -82,13 +82,13 @@ describe('Contas (e2e)', () => {
     const criada = await chamar('post', '/funcionario', admin, {
       ...ana,
       nome: ' ana ',
-      email: ' ana@gmail.com ',
+      email: ' ana@example.com ',
     }).expect(201);
     const { id } = criada.body as Funcionario;
     expect(criada.body).toEqual({
       id,
       nome: 'ana',
-      email: 'ana@gmail.com',
+      email: 'ana@example.com',
       ativo: true,
     });
 
@@ -119,7 +119,7 @@ describe('Contas (e2e)', () => {
     // Todos com o mesmo nome: quem desempata é o id.
     await banco.query(`
       INSERT INTO usuario (nome, email, senha_hash)
-      SELECT 'Ana', 'ana' || n || '@gmail.com', 'x' FROM generate_series(1, 7) AS n
+      SELECT 'Ana', 'ana' || n || '@example.com', 'x' FROM generate_series(1, 7) AS n
     `);
     const buscar = async (pagina: number | string) => {
       const endereco = `/funcionario?pagina=${pagina}`;
@@ -132,12 +132,12 @@ describe('Contas (e2e)', () => {
     expect(segunda).toMatchObject({ total: 12, pagina: 2, paginas: 2 });
     const emails = [...primeira.itens, ...segunda.itens].map((f) => f.email);
     expect(emails).toEqual([
-      ...Array.from({ length: 7 }, (_, i) => `ana${i + 1}@gmail.com`),
-      'caio@gmail.com',
-      'igor@gmail.com',
-      'joao@gmail.com',
-      'maria@gmail.com',
-      'melissa@gmail.com',
+      ...Array.from({ length: 7 }, (_, i) => `ana${i + 1}@example.com`),
+      'caio@example.com',
+      'igor@example.com',
+      'joao@example.com',
+      'maria@example.com',
+      'melissa@example.com',
     ]);
 
     expect(await buscar(99)).toEqual(segunda);
@@ -168,36 +168,36 @@ describe('Contas (e2e)', () => {
     ['sem o campo', {}],
     ['com a senha em branco', { senha: '' }],
   ])('003 CA10: editar %s mantém a senha e a sessão', async (_caso, senha) => {
-    const maria = await entrar(app, 'maria@gmail.com');
+    const maria = await entrar(app, 'maria@example.com');
     await chamar('put', `/funcionario/${MARIA}`, admin, {
       nome: 'Maria Silva',
-      email: 'silva@gmail.com',
+      email: 'silva@example.com',
       ...senha,
     }).expect(200, {
       id: MARIA,
       nome: 'Maria Silva',
-      email: 'silva@gmail.com',
+      email: 'silva@example.com',
       ativo: true,
     });
 
-    await entrar(app, 'silva@gmail.com');
-    await recusado('maria@gmail.com', '123');
+    await entrar(app, 'silva@example.com');
+    await recusado('maria@example.com', '123');
     await chamar('get', '/sessao', maria).expect(200);
   });
 
   it('003 CA11: a senha trocada pelo administrador encerra as sessões da pessoa', async () => {
-    const maria = await entrar(app, 'maria@gmail.com');
-    const joao = await entrar(app, 'joao@gmail.com');
+    const maria = await entrar(app, 'maria@example.com');
+    const joao = await entrar(app, 'joao@example.com');
     await chamar('put', `/funcionario/${MARIA}`, admin, {
       nome: 'Maria',
-      email: 'maria@gmail.com',
+      email: 'maria@example.com',
       senha: 'feijoada-1',
     }).expect(200);
 
     await chamar('get', '/sessao', maria).expect(401);
     await chamar('get', '/sessao', joao).expect(200);
-    await recusado('maria@gmail.com', '123');
-    await entrar(app, 'maria@gmail.com', 'feijoada-1');
+    await recusado('maria@example.com', '123');
+    await entrar(app, 'maria@example.com', 'feijoada-1');
   });
 
   const { nome, email, senha } = ana;
@@ -227,7 +227,7 @@ describe('Contas (e2e)', () => {
     ],
     [
       'com e-mail longo demais',
-      { nome, email: `${'a'.repeat(50)}@gmail.com`, senha },
+      { nome, email: `${'a'.repeat(50)}@example.com`, senha },
       'O e-mail tem no máximo 50 caracteres.',
     ],
     ['sem senha', { nome, email }, 'Informe a senha.'],
@@ -259,7 +259,7 @@ describe('Contas (e2e)', () => {
 
   it('003 CA13: e-mail de outra conta é recusado no cadastro e na edição', async () => {
     const antes = await contas();
-    for (const repetido of [' IGOR@gmail.com ', 'Admin@gmail.com']) {
+    for (const repetido of [' IGOR@example.com ', 'Admin@example.com']) {
       const criar = await chamar('post', '/funcionario', admin, {
         ...ana,
         email: repetido,
@@ -303,28 +303,28 @@ describe('Contas (e2e)', () => {
   });
 
   it('003 CA23: conta desativada perde a sessão, não entra e mantém o e-mail', async () => {
-    const caio = await entrar(app, 'caio@gmail.com');
+    const caio = await entrar(app, 'caio@example.com');
     await chamar('put', `/funcionario/${CAIO}/ativo`, admin, {
       ativo: false,
     }).expect(200, {
       id: CAIO,
       nome: 'Caio',
-      email: 'caio@gmail.com',
+      email: 'caio@example.com',
       ativo: false,
     });
 
     await chamar('get', '/sessao', caio).expect(401);
-    const certa = await recusado('caio@gmail.com', '123');
-    const errada = await recusado('caio@gmail.com', 'outra');
+    const certa = await recusado('caio@example.com', '123');
+    const errada = await recusado('caio@example.com', 'outra');
     expect(certa.body).toEqual(errada.body);
     await chamar('post', '/funcionario', admin, {
       ...ana,
-      email: 'caio@gmail.com',
+      email: 'caio@example.com',
     }).expect(409);
   });
 
   it('003 CA23: sessão que sobrar de conta desativada também não vale', async () => {
-    const caio = await entrar(app, 'caio@gmail.com');
+    const caio = await entrar(app, 'caio@example.com');
     await banco.query('UPDATE usuario SET ativo = false WHERE id = $1', [CAIO]);
     await chamar('get', '/pedido', caio).expect(401);
   });
@@ -335,12 +335,12 @@ describe('Contas (e2e)', () => {
         ativo,
       }).expect(200);
     }
-    await entrar(app, 'caio@gmail.com');
+    await entrar(app, 'caio@example.com');
   });
 
   it('003 CA25: conta de administrador responde como a que não existe', async () => {
     const antes = await contas();
-    const corpo = { nome: 'X', email: 'x@gmail.com', senha: 'feijoada-1' };
+    const corpo = { nome: 'X', email: 'x@example.com', senha: 'feijoada-1' };
     for (const id of [ID_DO_ADMIN, 99999]) {
       const respostas = [
         await chamar('get', `/funcionario/${id}`, admin).expect(404),
@@ -373,6 +373,6 @@ describe('Contas (e2e)', () => {
     await chamar('put', `/funcionario/${CAIO}/ativo`, admin, {
       ativo: 'false',
     }).expect(400);
-    await entrar(app, 'caio@gmail.com');
+    await entrar(app, 'caio@example.com');
   });
 });

@@ -176,7 +176,7 @@ montar o prato. Hoje falta parte disso:
 ### Cadastrar e editar funcionários
 - **CA08 (RN08, RN09, RN10): cadastro**
   - **Dado** o administrador na tela "Funcionários"
-  - **Quando** ele cadastra Ana, com `ana@gmail.com` e uma senha válida
+  - **Quando** ele cadastra Ana, com `ana@example.com` e uma senha válida
   - **Então** Ana aparece na lista, entra com esses dados, cai em "Pedidos anteriores" e não vê "Funcionários" no menu
 - **CA09 (RN10): perfil não vem de fora**
   - **Dado** o administrador logado
@@ -195,8 +195,8 @@ montar o prato. Hoje falta parte disso:
   - **Quando** ele é enviado, um caso por vez, sem nome, sem e-mail, com e-mail inválido, sem senha e com senha curta
   - **Então** a tela diz o que corrigir e mantém o que foi digitado, a API recusa com 400 e nada é gravado
 - **CA13 (RN14): e-mail repetido**
-  - **Dado** a conta `igor@gmail.com`
-  - **Quando** o administrador cadastra " IGOR@gmail.com ", ou edita Maria para usar esse e-mail
+  - **Dado** a conta `igor@example.com`
+  - **Quando** o administrador cadastra " IGOR@example.com ", ou edita Maria para usar esse e-mail
   - **Então** a tela avisa que o e-mail já está em uso, e nada muda no banco
 - **CA14 (RN15): senha protegida**
   - **Dado** um cadastro e uma troca de senha recém-feitos
@@ -321,7 +321,7 @@ montar o prato. Hoje falta parte disso:
 
 ## Decisões
 Aprovadas em 30/12/2026:
-- **P1:** o administrador de exemplo é uma conta nova, `admin@gmail.com`, com a senha `123`. Os cinco usuários atuais ficam
+- **P1:** o administrador de exemplo é uma conta nova, `admin@example.com`, com a senha `123`. Os cinco usuários atuais ficam
   como funcionários.
 - **P2:** o administrador também faz pedidos.
 - **P3:** a edição de uma conta inclui a senha, porque é a saída para quem esquecer a sua.

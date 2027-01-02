@@ -1,4 +1,4 @@
-# Cardápio Online - Projeto Full Stack
+# 🍽️ Cardápio Online - Projeto Full Stack
 
 [English](README.md) · **Português**
 
@@ -89,9 +89,11 @@ Todo o projeto foi containerizado com **Docker**, incluindo um arquivo `docker-c
 
 ## Passos para executar o projeto:
 
-Com isso, a instalação é extremamente simples:
+Você só precisa do Docker com o Compose:
 
 ```bash
+git clone https://github.com/Igorbrito77/Cardapio-Online-Full-Stack.git
+cd Cardapio-Online-Full-Stack
 docker compose up
 ```
 
@@ -108,12 +110,12 @@ O banco já vem com estas contas, todas com a senha `123`:
 
 | Perfil | E-mail | O que faz |
 |---|---|---|
-| **Administrador** | `admin@gmail.com` | Cadastra funcionários, vê o resumo do dia e também faz pedidos |
-| **Funcionário** | `igor@gmail.com` | Faz pedidos e vê os próprios |
-| **Funcionário** | `joao@gmail.com` | Idem |
-| **Funcionário** | `maria@gmail.com` | Idem |
-| **Funcionário** | `melissa@gmail.com` | Idem |
-| **Funcionário** | `caio@gmail.com` | Idem |
+| **Administrador** | `admin@example.com` | Cadastra funcionários, vê o resumo do dia e também faz pedidos |
+| **Funcionário** | `igor@example.com` | Faz pedidos e vê os próprios |
+| **Funcionário** | `joao@example.com` | Idem |
+| **Funcionário** | `maria@example.com` | Idem |
+| **Funcionário** | `melissa@example.com` | Idem |
+| **Funcionário** | `caio@example.com` | Idem |
 
 Cada conta faz **um pedido por dia**, no horário de Brasília. Para testar mais pedidos, entre com outra.
 
@@ -145,7 +147,7 @@ docker compose exec db psql -U meuusuario -d banco_projeto_nest
 ```
 
 ```sql
-update usuario set senha_hash = 'COLE_O_HASH_AQUI' where email = 'admin@gmail.com';
+update usuario set senha_hash = 'COLE_O_HASH_AQUI' where email = 'admin@example.com';
 ```
 
 </details>

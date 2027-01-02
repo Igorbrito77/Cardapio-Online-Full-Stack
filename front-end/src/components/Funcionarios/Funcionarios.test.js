@@ -4,8 +4,8 @@ import userEvent from '@testing-library/user-event';
 import App from '../../App';
 import { ok, paginado, recusa, semResposta, simularApi } from '../../testes/apiFalsa';
 
-const maria = { id: 3, nome: 'Maria', email: 'maria@gmail.com', ativo: true };
-const caio = { id: 5, nome: 'Caio', email: 'caio@gmail.com', ativo: false };
+const maria = { id: 3, nome: 'Maria', email: 'maria@example.com', ativo: true };
+const caio = { id: 5, nome: 'Caio', email: 'caio@example.com', ativo: false };
 
 function abrir(endereco, respostas = {}) {
     const chamadas = simularApi({
@@ -45,14 +45,14 @@ test('003 CA08: pelo menu, o administrador cadastra e vê a conta na lista', asy
     userEvent.click(screen.getByRole('link', { name: 'Funcionários' }));
     userEvent.click(await screen.findByRole('link', { name: 'Novo funcionário' }));
 
-    preencher({ Nome: 'Ana', 'E-mail': 'ana@gmail.com', Senha: 'arroz-doce' });
+    preencher({ Nome: 'Ana', 'E-mail': 'ana@example.com', Senha: 'arroz-doce' });
     userEvent.click(botao('Salvar'));
 
     expect(await screen.findByText(/Conta de Ana criada/)).toBeInTheDocument();
     expect((await screen.findAllByRole('listitem')).map((item) => within(item).getByText(/@/).textContent))
-        .toEqual(['ana@gmail.com', 'caio@gmail.com', 'maria@gmail.com']);
+        .toEqual(['ana@example.com', 'caio@example.com', 'maria@example.com']);
     expect(envios(chamadas)).toEqual([
-        { rota: 'post funcionario', dados: { nome: 'Ana', email: 'ana@gmail.com', senha: 'arroz-doce' } },
+        { rota: 'post funcionario', dados: { nome: 'Ana', email: 'ana@example.com', senha: 'arroz-doce' } },
     ]);
     expect(screen.queryByText(/arroz-doce/)).not.toBeInTheDocument();
 });
@@ -74,12 +74,12 @@ test.each([
 ])('%s: a recusa aparece na tela e o que foi digitado continua', async (_caso, resposta, motivo) => {
     abrir('/funcionarios/novo', { 'post funcionario': resposta });
     await screen.findByLabelText('Nome');
-    preencher({ Nome: 'Ana', 'E-mail': 'igor@gmail.com', Senha: '1234567' });
+    preencher({ Nome: 'Ana', 'E-mail': 'igor@example.com', Senha: '1234567' });
     userEvent.click(botao('Salvar'));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(motivo);
     expect(campo('Nome')).toHaveValue('Ana');
-    expect(campo('E-mail')).toHaveValue('igor@gmail.com');
+    expect(campo('E-mail')).toHaveValue('igor@example.com');
     expect(campo('Senha')).toHaveValue('1234567');
     expect(botao('Salvar')).toBeEnabled();
     expect(window.location.pathname).toBe('/funcionarios/novo');
@@ -91,14 +91,14 @@ test('003 CA10: a edição vem preenchida, com a senha em branco', async () => {
     });
     userEvent.click(await screen.findByRole('link', { name: 'Editar Maria' }));
     expect(await screen.findByLabelText('Nome')).toHaveValue('Maria');
-    expect(campo('E-mail')).toHaveValue('maria@gmail.com');
+    expect(campo('E-mail')).toHaveValue('maria@example.com');
     expect(campo('Senha')).toHaveValue('');
 
     preencher({ Nome: 'Maria Silva' });
     userEvent.click(botao('Salvar'));
     expect(await screen.findByText('Conta de Maria Silva atualizada.')).toBeInTheDocument();
     expect(envios(chamadas)).toEqual([
-        { rota: 'put funcionario/3', dados: { nome: 'Maria Silva', email: 'maria@gmail.com', senha: '' } },
+        { rota: 'put funcionario/3', dados: { nome: 'Maria Silva', email: 'maria@example.com', senha: '' } },
     ]);
 });
 

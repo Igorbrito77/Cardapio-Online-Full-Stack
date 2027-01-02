@@ -43,7 +43,7 @@ export const CampoNome = () =>
 
 export const CampoEmail = () =>
   applyDecorators(
-    ApiProperty({ example: 'ana@gmail.com', maxLength: 50 }),
+    ApiProperty({ example: 'ana@example.com', maxLength: 50 }),
     aparar(),
     IsString({ message: 'Informe o e-mail.' }),
     IsNotEmpty({ message: 'Informe o e-mail.' }),

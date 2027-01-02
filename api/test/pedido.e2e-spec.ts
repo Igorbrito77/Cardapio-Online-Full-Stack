@@ -160,7 +160,7 @@ describe('Pedido (e2e)', () => {
       expect(segunda.itens).toHaveLength(2);
       expect(segunda.pedido_de_hoje).toBe('1012/2026');
       expect(await deHoje(igor)).toEqual({ numero: '1012/2026' });
-      const joao = await entrar(app, 'joao@gmail.com');
+      const joao = await entrar(app, 'joao@example.com');
       expect(await deHoje(joao)).toEqual({ numero: null });
 
       acertarRelogio('2026-03-13T03:05:00Z'); // 13/03, 0h05
@@ -248,7 +248,7 @@ describe('Pedido (e2e)', () => {
   });
 
   it('CA10: o id de outra pessoa é ignorado, e cada um só vê os seus', async () => {
-    const joao = await entrar(app, 'joao@gmail.com');
+    const joao = await entrar(app, 'joao@example.com');
     await pedir(igor, {
       usuario_id: 2,
       alimento_ids: [ids['Arroz']],
@@ -297,20 +297,20 @@ describe('Pedido (e2e)', () => {
 
   it('003 CA15 e CA16: três dígitos, e o número cresce depois de 999', async () => {
     await banco.query('INSERT INTO numeracao_pedido VALUES (2026, 6)');
-    const sete = await pedirEm('2026-05-04T15:00Z', 'igor@gmail.com', 'Arroz');
+    const sete = await pedirEm('2026-05-04T15:00Z', 'igor@example.com', 'Arroz');
     expect(numeroDe(sete)).toBe('007/2026');
 
     await banco.query('UPDATE numeracao_pedido SET ultimo = 998');
-    const antes = await pedirEm('2026-05-04T15:00Z', 'joao@gmail.com', 'Arroz');
-    const mil = await pedirEm('2026-05-04T15:00Z', 'maria@gmail.com', 'Arroz');
+    const antes = await pedirEm('2026-05-04T15:00Z', 'joao@example.com', 'Arroz');
+    const mil = await pedirEm('2026-05-04T15:00Z', 'maria@example.com', 'Arroz');
     expect([antes, mil].map(numeroDe)).toEqual(['999/2026', '1000/2026']);
   });
 
   it('003 CA17: o ano vira à meia-noite de Brasília, e o sequencial recomeça', async () => {
     const [primeiro, noite, manha] = [
-      await pedirEm('2026-12-30T15:00:00Z', 'igor@gmail.com', 'Arroz'),
-      await pedirEm('2027-01-01T01:00:00Z', 'igor@gmail.com', 'Arroz'), // 31/12, 22h
-      await pedirEm('2027-01-01T11:00:00Z', 'igor@gmail.com', 'Arroz'), // 01/01, 8h
+      await pedirEm('2026-12-30T15:00:00Z', 'igor@example.com', 'Arroz'),
+      await pedirEm('2027-01-01T01:00:00Z', 'igor@example.com', 'Arroz'), // 31/12, 22h
+      await pedirEm('2027-01-01T11:00:00Z', 'igor@example.com', 'Arroz'), // 01/01, 8h
     ];
     expect([primeiro, noite, manha].map(numeroDe)).toEqual([
       '001/2026',
@@ -354,7 +354,7 @@ describe('Pedido (e2e)', () => {
     });
     expect(await gravados()).toEqual({ pedidos: 1, itens: 1 });
 
-    const maria = await entrar(app, 'maria@gmail.com');
+    const maria = await entrar(app, 'maria@example.com');
     const juntos = await Promise.all([
       pedir(maria, arroz),
       pedir(maria, arroz),
@@ -367,16 +367,16 @@ describe('Pedido (e2e)', () => {
 
   it('003 CA29: o dia vira à meia-noite de Brasília', async () => {
     const respostas = [
-      await pedirEm('2026-06-10T23:00:00Z', 'igor@gmail.com', 'Arroz'), // 20h
-      await pedirEm('2026-06-11T01:00:00Z', 'igor@gmail.com', 'Arroz'), // 22h
-      await pedirEm('2026-06-11T03:05:00Z', 'igor@gmail.com', 'Arroz'), // 0h05
+      await pedirEm('2026-06-10T23:00:00Z', 'igor@example.com', 'Arroz'), // 20h
+      await pedirEm('2026-06-11T01:00:00Z', 'igor@example.com', 'Arroz'), // 22h
+      await pedirEm('2026-06-11T03:05:00Z', 'igor@example.com', 'Arroz'), // 0h05
     ];
     expect(respostas.map(({ status }) => status)).toEqual([201, 409, 201]);
   });
 
   it('003 CA05: o administrador pede como os outros e só vê o próprio pedido', async () => {
     await pedir(igor, { alimento_ids: [ids['Arroz']] }).expect(201);
-    const admin = await entrar(app, 'admin@gmail.com');
+    const admin = await entrar(app, 'admin@example.com');
     expect(await historico(admin)).toEqual([]);
     await pedir(admin, { alimento_ids: [ids['Feijão']] }).expect(201);
     expect((await historico(admin)).map(nomes)).toEqual([['Feijão']]);
@@ -384,7 +384,7 @@ describe('Pedido (e2e)', () => {
 
   describe('resumo do dia', () => {
     const resumir = async () => {
-      const admin = await entrar(app, 'admin@gmail.com');
+      const admin = await entrar(app, 'admin@example.com');
       return (
         await api()
           .get('/pedido/resumo-do-dia')
@@ -394,10 +394,10 @@ describe('Pedido (e2e)', () => {
     };
 
     it('003 CA32: soma as porções de hoje, sem dizer quem pediu', async () => {
-      await pedirEm('2026-06-10T15:00Z', 'igor@gmail.com', 'Feijão'); // ontem
-      await pedirEm('2026-06-11T14:00Z', 'igor@gmail.com', 'Arroz', 'Lasanha');
-      await pedirEm('2026-06-11T14:30Z', 'joao@gmail.com', 'Lasanha', 'Arroz');
-      await pedirEm('2026-06-12T01:00Z', 'maria@gmail.com', 'Arroz'); // 22h de hoje
+      await pedirEm('2026-06-10T15:00Z', 'igor@example.com', 'Feijão'); // ontem
+      await pedirEm('2026-06-11T14:00Z', 'igor@example.com', 'Arroz', 'Lasanha');
+      await pedirEm('2026-06-11T14:30Z', 'joao@example.com', 'Lasanha', 'Arroz');
+      await pedirEm('2026-06-12T01:00Z', 'maria@example.com', 'Arroz'); // 22h de hoje
 
       expect(await resumir()).toEqual({
         data: '2026-06-11',
@@ -410,7 +410,7 @@ describe('Pedido (e2e)', () => {
     });
 
     it('003 CA33: sem pedidos hoje, vem vazio', async () => {
-      await pedirEm('2026-06-10T15:00Z', 'igor@gmail.com', 'Feijão');
+      await pedirEm('2026-06-10T15:00Z', 'igor@example.com', 'Feijão');
       acertarRelogio('2026-06-11T15:00Z');
       expect(await resumir()).toEqual({
         data: '2026-06-11',

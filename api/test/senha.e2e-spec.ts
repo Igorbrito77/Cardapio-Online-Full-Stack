@@ -26,12 +26,12 @@ describe('Trocar a própria senha (e2e)', () => {
   afterAll(() => app.close());
 
   it.each([
-    ['funcionário', 'melissa@gmail.com'],
-    ['administrador', 'admin@gmail.com'],
+    ['funcionário', 'melissa@example.com'],
+    ['administrador', 'admin@example.com'],
   ])('003 CA26: %s troca, e só a sessão em uso continua', async (_, email) => {
     const celular = await entrar(app, email);
     const computador = await entrar(app, email);
-    const joao = await entrar(app, 'joao@gmail.com');
+    const joao = await entrar(app, 'joao@example.com');
     await trocar(computador, { senha_atual: '123', senha_nova: nova }).expect(
       204,
     );
@@ -57,7 +57,7 @@ describe('Trocar a própria senha (e2e)', () => {
     ],
   ])('003 CA27: recusa a troca %s', async (_caso, corpo, message) => {
     const antes = await contas();
-    const joao = await entrar(app, 'joao@gmail.com');
+    const joao = await entrar(app, 'joao@example.com');
     const resposta = await trocar(joao, corpo).expect(400);
     expect(resposta.body).toMatchObject({ message });
     expect(await contas()).toEqual(antes);
@@ -72,14 +72,14 @@ describe('Trocar a própria senha (e2e)', () => {
   });
 
   it('vale só para quem está logado, mesmo com outro id no corpo', async () => {
-    const maria = await entrar(app, 'maria@gmail.com');
+    const maria = await entrar(app, 'maria@example.com');
     await trocar(maria, {
       id: 2,
       usuario_id: 2,
       senha_atual: '123',
       senha_nova: nova,
     }).expect(204);
-    await entrar(app, 'joao@gmail.com');
+    await entrar(app, 'joao@example.com');
   });
 
   /**
@@ -107,20 +107,20 @@ describe('Trocar a própria senha (e2e)', () => {
 
   it('003 RN12: login com a senha antiga, durante a troca, não abre sessão', async () => {
     const resposta = await trocarDurante(() =>
-      api().post('/sessao').send({ email: 'maria@gmail.com', senha: '123' }),
+      api().post('/sessao').send({ email: 'maria@example.com', senha: '123' }),
     );
     expect(resposta.status).toBe(401);
     expect(await banco.query('SELECT 1 FROM sessao')).toEqual([]);
-    await entrar(app, 'maria@gmail.com', nova);
+    await entrar(app, 'maria@example.com', nova);
   });
 
   it('003 RN12: quem só sabe a senha antiga não desfaz a troca em andamento', async () => {
-    const maria = await entrar(app, 'maria@gmail.com');
+    const maria = await entrar(app, 'maria@example.com');
     const resposta = await trocarDurante(() =>
       trocar(maria, { senha_atual: '123', senha_nova: 'senha-do-invasor' }),
     );
     expect(resposta.status).toBe(400);
     expect(resposta.body).toMatchObject({ codigo: 'SENHA_ATUAL_INCORRETA' });
-    await entrar(app, 'maria@gmail.com', nova);
+    await entrar(app, 'maria@example.com', nova);
   });
 });

@@ -75,7 +75,7 @@ export async function restaurarContas(app: Api): Promise<void> {
     'Melissa',
     'Caio',
   ].entries()) {
-    const email = `${nome.replace('ã', 'a').toLowerCase()}@gmail.com`;
+    const email = `${nome.replace('ã', 'a').toLowerCase()}@example.com`;
     await banco.query(
       `UPDATE usuario SET nome = $1, email = $2, senha_hash = $3, ativo = true WHERE id = $4`,
       [nome, email, senha_hash, i + 1],
@@ -132,7 +132,7 @@ export async function capturarLog(
 /** Entra e devolve o cookie, para usar em `.set('Cookie', cookie)`. */
 export async function entrar(
   app: Api,
-  email = 'igor@gmail.com',
+  email = 'igor@example.com',
   senha = '123',
 ): Promise<string> {
   const resposta = await request(app.getHttpServer())

@@ -2,11 +2,11 @@ import type { MigrationInterface, QueryRunner } from 'typeorm';
 
 /** Quantos pedidos cada funcionário de exemplo ganha. Mais de 10 já ocupam a segunda página da lista. */
 const PEDIDOS = {
-  'igor@gmail.com': 23,
-  'maria@gmail.com': 14,
-  'joao@gmail.com': 12,
-  'melissa@gmail.com': 4,
-  'caio@gmail.com': 2,
+  'igor@example.com': 23,
+  'maria@example.com': 14,
+  'joao@example.com': 12,
+  'melissa@example.com': 4,
+  'caio@example.com': 2,
 };
 
 /**

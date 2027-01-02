@@ -3,7 +3,7 @@ import { Transform, type TransformFnParams } from 'class-transformer';
 import { IsNotEmpty, IsString, MaxLength, NotContains } from 'class-validator';
 
 export class CredenciaisDto {
-  @ApiProperty({ example: 'igor@gmail.com', maxLength: 50 })
+  @ApiProperty({ example: 'igor@example.com', maxLength: 50 })
   @Transform(({ value }: TransformFnParams): unknown =>
     typeof value === 'string' ? value.trim() : value,
   )

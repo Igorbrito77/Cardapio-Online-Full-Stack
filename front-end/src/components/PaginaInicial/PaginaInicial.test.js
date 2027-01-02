@@ -249,7 +249,7 @@ describe('002 CA19: sessão vencida no meio do pedido', () => {
     }
 
     async function entrar() {
-        userEvent.type(await screen.findByLabelText('E-mail'), 'alguem@gmail.com');
+        userEvent.type(await screen.findByLabelText('E-mail'), 'alguem@example.com');
         userEvent.type(screen.getByLabelText('Senha'), '123');
         userEvent.click(botao('Entrar'));
     }

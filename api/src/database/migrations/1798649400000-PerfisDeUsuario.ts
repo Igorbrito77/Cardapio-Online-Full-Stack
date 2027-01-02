@@ -1,7 +1,7 @@
 import type { MigrationInterface, QueryRunner } from 'typeorm';
 import { gerarHash } from '../../users/senha';
 
-const EMAIL = 'admin@gmail.com';
+const EMAIL = 'admin@example.com';
 
 /** Separa funcionário de administrador, permite desativar conta e cria o administrador de exemplo (spec 003). */
 export class PerfisDeUsuario1798649400000 implements MigrationInterface {

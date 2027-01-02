@@ -74,12 +74,12 @@ Esta spec corrige isso e deixa os testes funcionando, para o redesign partir de 
   - **Quando** a API recebe os dois
   - **Então** ambos têm o mesmo status, 401, e a mesma mensagem
 - **CA04 (RN04): e-mail escrito de outro jeito**
-  - **Dado** o usuário `igor@gmail.com`
-  - **Quando** ele entra com " Igor@Gmail.com " e a senha correta
+  - **Dado** o usuário `igor@example.com`
+  - **Quando** ele entra com " Igor@example.com " e a senha correta
   - **Então** o acesso é aceito
 - **CA05 (RN04): e-mail repetido**
-  - **Dado** o usuário `igor@gmail.com`
-  - **Quando** se tenta gravar no banco outro usuário com `IGOR@gmail.com`
+  - **Dado** o usuário `igor@example.com`
+  - **Quando** se tenta gravar no banco outro usuário com `IGOR@example.com`
   - **Então** o banco recusa
 
 ### Sessão
@@ -155,6 +155,6 @@ Nenhuma pergunta em aberto. As cinco recomendações foram aceitas pelo dono do 
 
 - [x] **P1 - Quanto tempo dura a sessão? (RN08)** 8 horas: cobre um turno e limita o risco em computador compartilhado, comum em refeitório. O custo é entrar de novo todo dia.
 - [x] **P2 - Retirar os três endpoints de usuário? (RN12)** Sim. Nenhuma tela os usa, e o de criar não prevê senha. Eles voltam, com controle de acesso, na spec de cadastro. Até lá, usuário novo só por SQL.
-- [x] **P3 - `Igor@gmail.com` e `igor@gmail.com` são a mesma conta? (RN04)** Sim. Antes, o banco aceitava e-mail repetido, e o login não teria como saber quem entrou.
+- [x] **P3 - `Igor@example.com` e `igor@example.com` são a mesma conta? (RN04)** Sim. Antes, o banco aceitava e-mail repetido, e o login não teria como saber quem entrou.
 - [x] **P4 - Limitar tentativas de login nesta spec?** Não, enquanto o sistema roda só na máquina local. Vira obrigatório antes de publicar.
 - [x] **P5 - Pode repetir um acompanhamento, como arroz duas vezes? (RN14)** Não. A tela já não permite, e quantidade seria uma funcionalidade própria.

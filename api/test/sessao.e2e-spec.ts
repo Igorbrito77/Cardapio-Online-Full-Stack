@@ -31,7 +31,7 @@ describe('Sessão (e2e)', () => {
   it('CA01: entra com e-mail e senha corretos', async () => {
     const resposta = await api()
       .post('/sessao')
-      .send({ email: 'igor@gmail.com', senha: '123' })
+      .send({ email: 'igor@example.com', senha: '123' })
       .expect(200);
 
     expect(resposta.body).toEqual({
@@ -49,14 +49,14 @@ describe('Sessão (e2e)', () => {
   });
 
   it.each([
-    ['sem a senha', { email: 'igor@gmail.com' }],
-    ['com a senha vazia', { email: 'igor@gmail.com', senha: '' }],
-    ['com a senha nula', { email: 'igor@gmail.com', senha: null }],
-    ['com a senha em objeto', { email: 'igor@gmail.com', senha: { a: 1 } }],
+    ['sem a senha', { email: 'igor@example.com' }],
+    ['com a senha vazia', { email: 'igor@example.com', senha: '' }],
+    ['com a senha nula', { email: 'igor@example.com', senha: null }],
+    ['com a senha em objeto', { email: 'igor@example.com', senha: { a: 1 } }],
     ['sem o e-mail', { senha: '123' }],
     ['com o e-mail só de espaços', { email: '   ', senha: '123' }],
     ['sem nada', {}],
-    ['com uma lista', [{ email: 'igor@gmail.com', senha: '123' }]],
+    ['com uma lista', [{ email: 'igor@example.com', senha: '123' }]],
     ['com uma lista vazia', []],
   ])('CA02: recusa o login %s', async (_caso, corpo) => {
     const resposta = await api().post('/sessao').send(corpo).expect(400);
@@ -78,11 +78,11 @@ describe('Sessão (e2e)', () => {
   it('CA03: e-mail inexistente e senha errada têm a mesma resposta', async () => {
     const semConta = await api()
       .post('/sessao')
-      .send({ email: 'ninguem@gmail.com', senha: '123' })
+      .send({ email: 'ninguem@example.com', senha: '123' })
       .expect(401);
     const senhaErrada = await api()
       .post('/sessao')
-      .send({ email: 'igor@gmail.com', senha: '1234' })
+      .send({ email: 'igor@example.com', senha: '1234' })
       .expect(401);
 
     expect(semConta.body).toEqual(senhaErrada.body);
@@ -93,17 +93,17 @@ describe('Sessão (e2e)', () => {
   });
 
   it('CA04: ignora maiúsculas e espaços no e-mail, mas não na senha', async () => {
-    await entrar(app, ' Igor@Gmail.com ');
+    await entrar(app, ' Igor@example.com ');
     await api()
       .post('/sessao')
-      .send({ email: 'igor@gmail.com', senha: ' 123' })
+      .send({ email: 'igor@example.com', senha: ' 123' })
       .expect(401);
   });
 
   it('CA05: o banco recusa o mesmo e-mail escrito de outro jeito', async () => {
     await expect(
       banco.query(
-        `INSERT INTO usuario (nome, email, senha_hash) VALUES ('Outro', ' IGOR@gmail.com', 'x')`,
+        `INSERT INTO usuario (nome, email, senha_hash) VALUES ('Outro', ' IGOR@example.com', 'x')`,
       ),
     ).rejects.toThrow('UQ_usuario_email');
   });
@@ -154,7 +154,7 @@ describe('Sessão (e2e)', () => {
     await banco.query(
       `UPDATE sessao SET expira_em = now() - interval '1 second'`,
     );
-    await entrar(app, 'joao@gmail.com');
+    await entrar(app, 'joao@example.com');
     expect(await sessoesAbertas()).toBe(1);
   });
 
@@ -163,7 +163,7 @@ describe('Sessão (e2e)', () => {
     await api()
       .post('/sessao')
       .set('Cookie', deIgor)
-      .send({ email: 'joao@gmail.com', senha: '123' })
+      .send({ email: 'joao@example.com', senha: '123' })
       .expect(200, { id: 2, nome: 'João', perfil: 'funcionario' });
     await api().get('/sessao').set('Cookie', deIgor).expect(401);
   });
@@ -210,7 +210,7 @@ describe('Sessão (e2e)', () => {
     const log = await capturarLog(app, () =>
       expect(
         banco.query(
-          `INSERT INTO usuario (nome, email, senha_hash) VALUES ($1, 'igor@gmail.com', 'x')`,
+          `INSERT INTO usuario (nome, email, senha_hash) VALUES ($1, 'igor@example.com', 'x')`,
           ['Nome-Que-Nao-Pode-Vazar'],
         ),
       ).rejects.toThrow('UQ_usuario_email'),
@@ -221,7 +221,7 @@ describe('Sessão (e2e)', () => {
   it('e-mail com caractere que o banco não aceita é recusado antes dele', async () => {
     const resposta = await api()
       .post('/sessao')
-      .send({ email: 'a\u0000@gmail.com', senha: '123' })
+      .send({ email: 'a\u0000@example.com', senha: '123' })
       .expect(400);
     expect(resposta.body).toMatchObject({ message: 'O e-mail é inválido.' });
   });

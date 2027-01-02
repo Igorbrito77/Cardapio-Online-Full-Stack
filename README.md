@@ -1,4 +1,4 @@
-# Cardápio Online - Full Stack Project
+# 🍽️ Cardápio Online - Full Stack Project
 
 **English** · [Português](README.pt-BR.md)
 
@@ -91,9 +91,11 @@ The whole project runs in **Docker** containers, with a `docker-compose.yml` fil
 
 ## Running the project
 
-With Docker installed, one command is enough:
+You only need Docker with Compose:
 
 ```bash
+git clone https://github.com/Igorbrito77/Cardapio-Online-Full-Stack.git
+cd Cardapio-Online-Full-Stack
 docker compose up
 ```
 
@@ -110,12 +112,12 @@ The database comes with these accounts, all with the password `123`:
 
 | Role | Email | What they can do |
 |---|---|---|
-| **Administrator** | `admin@gmail.com` | Registers employees, sees the daily summary and also places orders |
-| **Employee** | `igor@gmail.com` | Places orders and sees their own |
-| **Employee** | `joao@gmail.com` | Same |
-| **Employee** | `maria@gmail.com` | Same |
-| **Employee** | `melissa@gmail.com` | Same |
-| **Employee** | `caio@gmail.com` | Same |
+| **Administrator** | `admin@example.com` | Registers employees, sees the daily summary and also places orders |
+| **Employee** | `igor@example.com` | Places orders and sees their own |
+| **Employee** | `joao@example.com` | Same |
+| **Employee** | `maria@example.com` | Same |
+| **Employee** | `melissa@example.com` | Same |
+| **Employee** | `caio@example.com` | Same |
 
 Each account can place **one order a day**, based on Brasília time. To test more orders, log in with another account.
 
@@ -150,7 +152,7 @@ docker compose exec db psql -U meuusuario -d banco_projeto_nest
 And save the hash in the place shown:
 
 ```sql
-update usuario set senha_hash = 'PASTE_THE_HASH_HERE' where email = 'admin@gmail.com';
+update usuario set senha_hash = 'PASTE_THE_HASH_HERE' where email = 'admin@example.com';
 ```
 
 </details>

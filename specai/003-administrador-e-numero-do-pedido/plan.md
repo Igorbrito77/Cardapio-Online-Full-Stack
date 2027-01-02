@@ -55,7 +55,7 @@ Spec: `specai/003-administrador-e-numero-do-pedido/spec.md`
 ## Riscos
 - **A API aplica a migration sozinha ao salvar o arquivo.** Nas fases 2 e 4, o serviço `api` fica parado enquanto a migration
   é escrita. Antes de subir: backup com `pg_dump`, e a migration mostrada a você.
-- **Conta de administrador com senha pública.** `admin@gmail.com` / `123` serve para uso local. Entra na lista do que resolver
+- **Conta de administrador com senha pública.** `admin@example.com` / `123` serve para uso local. Entra na lista do que resolver
   antes de publicar o sistema, na skill `backend`.
 - **Testes que mudam de propósito.** Alguns fazem dois pedidos seguidos com o mesmo usuário, comparam `numero` como número,
   exigem que "Não tenho cadastro" não apareça ou conferem que a migration mantém a tabela `pedido` igual. Mudam só nisso.
@@ -77,7 +77,7 @@ Branch `feature/003-administrador-e-numero-do-pedido`, a partir da `feature/002-
 ### Fase 2: Perfis e contas na API
 > Atende: RN01, RN02, RN04, RN05, RN09 a RN15, RN24 a RN29, BT02
 
-- [x] Migration `PerfisDeUsuario` e a entity `User`. Se `admin@gmail.com` já existir, ela para com um aviso
+- [x] Migration `PerfisDeUsuario` e a entity `User`. Se `admin@example.com` já existir, ela para com um aviso
 - [x] `sessao/`: `@SoAdministrador()` (D1), `perfil` na resposta e conta desativada barrada (D3)
 - [x] `users/`: módulo, controller, service, DTOs e erros de `/funcionario` e `/senha`. A troca de senha e o fim das sessões
   ficam na mesma transação

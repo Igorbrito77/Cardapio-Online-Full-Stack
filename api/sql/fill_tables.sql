@@ -1,8 +1,8 @@
-insert into "usuario" (nome, email, senha) values('Igor', 'igor@gmail.com', '123');
-insert into "usuario" (nome, email, senha) values('João', 'joao@gmail.com', '123');
-insert into "usuario" (nome, email, senha) values('Maria', 'maria@gmail.com', '123');
-insert into "usuario" (nome, email, senha) values('Melissa', 'melissa@gmail.com', '123');
-insert into "usuario" (nome, email, senha) values('Caio', 'caio@gmail.com', '123');
+insert into "usuario" (nome, email, senha) values('Igor', 'igor@example.com', '123');
+insert into "usuario" (nome, email, senha) values('João', 'joao@example.com', '123');
+insert into "usuario" (nome, email, senha) values('Maria', 'maria@example.com', '123');
+insert into "usuario" (nome, email, senha) values('Melissa', 'melissa@example.com', '123');
+insert into "usuario" (nome, email, senha) values('Caio', 'caio@example.com', '123');
 
 
 -- Insert de categorias
